@@ -1,0 +1,3 @@
+# Ferramentas Python de desenvolvimento, instaladas DENTRO do venv.
+# Versão fixada com "==" para que todo mundo tenha exatamente a mesma.
+pre-commit==4.7.0

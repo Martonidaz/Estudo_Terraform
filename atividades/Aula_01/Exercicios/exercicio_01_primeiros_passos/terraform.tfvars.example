@@ -1,0 +1,7 @@
+# Modelo de valores. Copie para "terraform.tfvars" (que o Git ignora) e
+# ajuste. O Terraform lê terraform.tfvars automaticamente.
+projeto  = "estudo-tf"
+ambiente = "dev"
+tags = {
+  responsavel = "marton"
+}

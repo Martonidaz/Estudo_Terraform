@@ -1,0 +1,4 @@
+# Copie para terraform.tfvars e brinque com os valores.
+quantidade_de_ambientes = 3
+incluir_data_criacao    = true
+ferramentas             = ["terraform", "dbt"]

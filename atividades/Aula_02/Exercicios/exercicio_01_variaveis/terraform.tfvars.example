@@ -1,0 +1,3 @@
+# Camada "terraform.tfvars" da precedência. Copie para terraform.tfvars.
+regiao   = "us-west-2"
+ambiente = "hml"

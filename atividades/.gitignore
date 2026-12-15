@@ -1,0 +1,52 @@
+# =====================================================================
+# .gitignore para projetos Terraform
+# Cada linha é um padrão de arquivo que o Git deve IGNORAR (nunca versionar).
+# =====================================================================
+
+# Pasta criada pelo `terraform init`. Guarda os binários dos providers
+# baixados (centenas de MB). Ela é recriada a qualquer momento, então não
+# faz sentido versioná-la.
+**/.terraform/*
+
+# Arquivos de STATE. O state é o "mapa" entre o seu código e o que existe
+# de verdade na nuvem. Ele pode conter SEGREDOS em texto puro (senhas,
+# chaves) e por isso NUNCA vai para o Git. No trabalho, o state fica num
+# backend remoto (ex.: Azure Storage), nunca no repositório.
+*.tfstate
+*.tfstate.*
+
+# Logs de erro gerados quando o Terraform falha.
+crash.log
+crash.*.log
+
+# Arquivos .tfvars costumam ter valores reais de cada ambiente, às vezes
+# sensíveis. Versionamos só o modelo (.tfvars.example).
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# Arquivos de override servem para ajustes locais temporários.
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Planos salvos com `terraform plan -out=...` são binários e podem conter
+# segredos.
+*.tfplan
+tfplan
+
+# Configuração local da CLI (pode ter tokens).
+.terraformrc
+terraform.rc
+
+# Saídas geradas pelos próprios exercícios.
+**/saida/
+
+# ATENÇÃO: o arquivo .terraform.lock.hcl NÃO está aqui de propósito.
+# Ele fixa as versões exatas (e os hashes) dos providers, como um
+# requirements.txt "congelado". Deve SIM ser versionado.
+
+# Ambiente virtual Python (venv). Cada máquina cria o seu; só versionamos
+# o requirements-dev.txt que diz O QUE instalar nele.
+.venv/

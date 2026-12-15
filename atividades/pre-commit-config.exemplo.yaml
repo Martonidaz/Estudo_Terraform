@@ -1,0 +1,12 @@
+# =====================================================================
+# pre-commit: roda verificações AUTOMATICAMENTE antes de cada `git commit`.
+# Se alguma falhar, o commit é bloqueado até você corrigir.
+# Instalação (uma vez): pip install pre-commit  &&  pre-commit install
+# =====================================================================
+repos:
+  - repo: https://github.com/antonbabenko/pre-commit-terraform
+    rev: v1.110.0 # versão fixada: reprodutibilidade acima de tudo
+    hooks:
+      - id: terraform_fmt       # formata o código no padrão oficial
+      - id: terraform_validate  # checa sintaxe e referências
+      - id: terraform_tflint    # aplica as regras do .tflint.hcl

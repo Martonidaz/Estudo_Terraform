@@ -3,6 +3,7 @@ provider "aws" {
 }
 
 resource "aws_s3_bucket" "primeiro_bucket" {
+    count = 2
     //Concatenando o nome do bucket com a região para garantir que seja único
-    bucket = lower("${var.bucket_name}-${var.region}")
+    bucket = upper(local.nome_final_bucket)
 }

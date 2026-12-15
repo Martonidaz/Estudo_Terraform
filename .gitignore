@@ -1,0 +1,11 @@
+# Regras do Terraform que valem para todas as pastas deste repositório.
+# Pasta de providers criada pelo `terraform init` (centenas de MB).
+.terraform/
+# State: mapa entre o código e a nuvem; pode conter segredos.
+*.tfstate
+*.tfstate.*
+# Planos salvos com `terraform plan -out`.
+*.tfplan
+# Logs de erro do Terraform.
+crash.log
+crash.*.log

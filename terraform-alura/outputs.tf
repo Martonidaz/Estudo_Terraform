@@ -1,14 +1,12 @@
 output "nome_do_bucket" {
-  //Sintaxe: nome do container.nome do recurso.nome do atributo
-  value = aws_s3_bucket.primeiro_bucket[*].bucket
+  //O nome do bucket que foi criado será exibido como saída
+  value = { for key, b in aws_s3_bucket.primeiro_bucket : key => b.bucket }
 }
 
 output "bucket_existente" {
-//arn significa Amazon Resource Name, que é um identificador único de recursos da AWS
-// O "[*]" é usado para acessar todos os elementos de uma lista, retornando uma lista de ARNs dos buckets existentes    
-  value = data.aws_s3_bucket.bucket_existente[*].arn
+  value = { for key, d in data.aws_s3_bucket.bucket_existente : key => d.arn }
 }
 
-output "sufixo_escolhido"{
+output "sufixo_escolhido" {
   value = local.sufixo
 }
